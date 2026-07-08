@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>관리자 - 매니저 상담 요청</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<section id="view-admin-login" class="screen active">
+  <div class="auth-card">
+    <div class="auth-logo">🛠 관리자 페이지</div>
+    <div class="auth-sub">매니저 상담 요청 알림을 확인합니다</div>
+
+    <form id="admin-login-form" class="auth-form active">
+      <div class="form-group">
+        <label for="admin-email">관리자 이메일</label>
+        <input id="admin-email" type="email" autocomplete="username" required />
+      </div>
+      <div class="form-group">
+        <label for="admin-pw">비밀번호</label>
+        <input id="admin-pw" type="password" autocomplete="current-password" required />
+      </div>
+      <div id="admin-login-error" class="field-error">로그인 정보가 올바르지 않거나 관리자 권한이 없습니다.</div>
+      <button type="submit" class="btn-primary">입장하기</button>
+    </form>
+
+    <a class="link-muted" href="index.html">← 학습자 화면으로 돌아가기</a>
+  </div>
+</section>
+
+<section id="view-admin-panel" class="screen">
+  <div class="admin-wrap">
+    <div class="admin-header">
+      <div>
+        <h1>매니저 상담 요청</h1>
+        <div class="greet-sub">"매니저님과 이야기 나누고 싶어요" 체크한 학습자 목록 · 미확인 <b id="unread-count">0</b>건</div>
+      </div>
+      <button id="btn-refresh" class="btn-logout" type="button">새로고침</button>
+    </div>
+
+    <div class="admin-table">
+      <div class="admin-row head">
+        <div>날짜</div>
+        <div>이메일</div>
+        <div>컨디션</div>
+        <div>내용</div>
+        <div>상태</div>
+      </div>
+      <div id="admin-table-body"></div>
+    </div>
+  </div>
+</section>
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="storage.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
